@@ -16,6 +16,10 @@ dist-ssr
 .vscode/*
 !.vscode/extensions.json
 .idea
+
+# Defesa (arquivos de preparação pessoal, não commitar)
+defesa.md
+defesatecnica.md
 .DS_Store
 *.suo
 *.ntvs*
@@ -23,3 +27,21 @@ dist-ssr
 *.sln
 *.sw?
 .vite/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Test coverage
+coverage/
+.nyc_output/
+
+# Lock files (optional - uncomment if needed)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# OS files
+Thumbs.db
+*.pem

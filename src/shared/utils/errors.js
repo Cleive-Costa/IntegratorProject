@@ -2,11 +2,12 @@
 
 export const ERROR_CODES = {
   // Telemetria
-  TEL_TIMEOUT:     'HSM-TEL-001',
-  TEL_FETCH_ATUAL: 'HSM-TEL-002',
-  TEL_FETCH_HIST:  'HSM-TEL-003',
-  TEL_FETCH_GERAL: 'HSM-TEL-004',
-  TEL_HTTP_ERROR:  'HSM-TEL-005',
+  TEL_TIMEOUT:         'HSM-TEL-001',
+  TEL_FETCH_ATUAL:     'HSM-TEL-002',
+  TEL_FETCH_HIST:      'HSM-TEL-003',
+  TEL_FETCH_GERAL:     'HSM-TEL-004',
+  TEL_HTTP_ERROR:      'HSM-TEL-005',
+  HSM_TEL_VALIDATION:  'HSM-TEL-006', // Leitura fora da faixa válida
 
   // Alertas
   ALR_FETCH:       'HSM-ALR-001',

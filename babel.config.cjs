@@ -1,4 +1,3 @@
-// Custom inline plugin: replaces import.meta → ({ env: process.env })
 const importMetaEnvPlugin = () => ({
   visitor: {
     MetaProperty(path) {
