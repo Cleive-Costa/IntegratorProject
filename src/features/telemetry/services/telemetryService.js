@@ -1,6 +1,7 @@
 // src/features/telemetry/services/telemetryService.js
 import { logger, metrics, generateRequestId } from '../../../shared/utils/logger.js';
 import { HortaError, ERROR_CODES } from '../../../shared/utils/errors.js';
+import { validateReading, validateReadings } from '../../../shared/utils/validateReading.js';
 import {
   MOCK_CANTEIRO_A, MOCK_CANTEIRO_B, MOCK_CANTEIRO_C, ALL_TELEMETRY,
 } from '../mocks/telemetry.mock.js';
@@ -46,35 +47,41 @@ async function fetchWithTimeout(url, timeoutMs = 40_000) {
 export const fetchCurrentTelemetry = async (canteiroId = 'canteiro-a') => {
   if (USE_MOCK) {
     const data = MOCK_BY_CANTEIRO[canteiroId] ?? MOCK_CANTEIRO_A;
-    return data.findLast(d => d.status !== 'offline') ?? data[data.length - 1];
+    const reading = data.findLast(d => d.status !== 'offline') ?? data[data.length - 1];
+    return validateReading(reading, canteiroId);
   }
   const res = await fetchWithTimeout(`${BASE_URL}/telemetria/atual?canteiro=${canteiroId}`);
-  return res.json().catch(() => {
+  const reading = await res.json().catch(() => {
     throw new HortaError(ERROR_CODES.TEL_FETCH_ATUAL, 'Resposta inválida ao buscar leitura atual.');
   });
+  return validateReading(reading, canteiroId);
 };
 
 export const fetchTelemetryHistory = async (canteiroId = 'canteiro-a', days = 1) => {
   if (USE_MOCK) {
     const data = MOCK_BY_CANTEIRO[canteiroId] ?? MOCK_CANTEIRO_A;
     const cutoff = new Date(Date.now() - days * 86_400_000);
-    return data.filter(d => new Date(d.timestamp) >= cutoff);
+    const readings = data.filter(d => new Date(d.timestamp) >= cutoff);
+    return validateReadings(readings, canteiroId);
   }
   const res = await fetchWithTimeout(`${BASE_URL}/telemetria/historico?canteiro=${canteiroId}&days=${days}`);
-  return res.json().catch(() => {
+  const readings = await res.json().catch(() => {
     throw new HortaError(ERROR_CODES.TEL_FETCH_HIST, 'Resposta inválida ao buscar histórico.');
   });
+  return validateReadings(readings, canteiroId);
 };
 
 export const fetchAllTelemetry = async (days = 7) => {
   if (USE_MOCK) {
     const cutoff = new Date(Date.now() - days * 86_400_000);
-    return ALL_TELEMETRY.filter(d => new Date(d.timestamp) >= cutoff);
+    const readings = ALL_TELEMETRY.filter(d => new Date(d.timestamp) >= cutoff);
+    return validateReadings(readings);
   }
   const res = await fetchWithTimeout(`${BASE_URL}/telemetria?days=${days}`);
-  return res.json().catch(() => {
+  const readings = await res.json().catch(() => {
     throw new HortaError(ERROR_CODES.TEL_FETCH_GERAL, 'Resposta inválida ao buscar telemetria.');
   });
+  return validateReadings(readings);
 };
 
 export const fetchWeeklyWaterReport = async () => {
